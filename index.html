@@ -4,17 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>아시안치매재단 명함 만들기</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='1.5' fill='%234D157B'/%3E%3Crect x='2' y='5' width='4' height='2' fill='%23F18E00'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css">
+<title>짠주임표 명함</title>
+<meta name="description" content="이름만 바꾸면 아시안치매재단 명함이 완성됩니다. 인쇄 파일까지 바로 받으세요.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="아시안치매재단">
+<meta property="og:title" content="짠주임표 명함">
+<meta property="og:description" content="이름만 바꾸면 아시안치매재단 명함이 완성됩니다. 인쇄 파일까지 바로 받으세요.">
+<meta property="og:url" content="https://cham7766-dotcom.github.io/adf-namecard/">
+<meta property="og:image" content="https://cham7766-dotcom.github.io/adf-namecard/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="짠주임표 명함. 보라색과 흰색 아시안치매재단 명함 두 장">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect y='3' width='16' height='10' rx='1.5' fill='%2350237F'/%3E%3Crect x='2' y='5' width='4' height='2' fill='%23F68B1F'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
-<header><h1>아시안치매재단 명함 만들기</h1><p>명함 위 글자를 눌러 고치고, 인쇄 파일을 바로 받으세요.</p></header>
+<header><h1>짠주임표 명함</h1><p>아시안치매재단 명함입니다. 명함 위 글자를 눌러 고치고, 인쇄 파일을 바로 받으세요.</p></header>
 <p id="load" role="status">서체를 불러오고 있습니다. 처음 한 번만 몇 초 걸립니다.</p>
 <main id="app" hidden>
   <section id="stage" aria-label="미리보기">
-    <div id="styles" role="group" aria-label="명함 스타일"></div>
-    <div class="bar"><span>90 × 50 mm</span><label><input type="checkbox" id="guide"> 재단선·안전선 보기</label></div>
+    <div id="styles"></div>
+    <div class="bar"><span id="size"></span><label><input type="checkbox" id="guide"> 재단선·안전선 보기</label></div>
     <div id="view"></div>
     <form id="pop" hidden><label for="popIn"></label><input id="popIn" autocomplete="off"><button>확인</button></form>
   </section>
@@ -24,18 +36,18 @@
       <div class="row"><button data-do="ai">AI 받기</button><button data-do="pdf">PDF 받기</button><button data-do="png">이미지 받기</button></div>
       <p id="msg" role="status"></p><ul id="warn"></ul>
     </div>
-    <div id="form"></div>
+    <h2>주소와 QR</h2><div id="choice"></div><div id="form"></div>
     <div class="row"><button id="undo">되돌리기</button><button id="reset">처음 값으로</button></div>
     <details><summary>여러 명 한꺼번에 만들기</summary>
-      <p class="hint">엑셀에서 <b>이름, 소속/직급, 사무실 번호, 휴대폰, 이메일, 영문 이름, 영문 소속/직급</b> 순서로 복사해 붙여 넣으세요. 한 줄이 한 명이고, 지금 고른 스타일로 만들어집니다.</p>
-      <label class="sr" for="batch">직원 명단</label><textarea id="batch" rows="5" placeholder="홍길동&#9;사무국 / 담당&#9;&#9;010-0000-0000&#9;hong&#9;Hong Gil Dong&#9;Secretariat / Staff"></textarea>
+      <p class="hint">엑셀에서 <b>이름, 소속/직급, 사무실 번호, 휴대폰, 이메일, 영문 이름, 영문 소속/직급, 근무지</b> 순서로 복사해 붙여 넣으세요. 박사는 영문 이름 뒤에 Ph.D.를 붙이세요. 한 줄이 한 명이고, 지금 고른 스타일로 만들어집니다. 근무지에는 조선대, 재단 본부, 치매예방센터 가운데 하나를 적고, 비우면 지금 고른 주소가 들어갑니다.</p>
+      <label class="sr" for="batch">직원 명단</label><textarea id="batch" rows="5" placeholder="짠지혜&#9;사무국 / 주임&#9;&#9;010-0000-0000&#9;jjan@adf.re.kr&#9;Jjan Ji Hye&#9;Secretariat / Associate&#9;조선대"></textarea>
       <div id="opt"></div><button id="batchGo" class="wide">명단대로 EPS 파일 만들기</button></details>
-    <details><summary>재단 정보 (주소·전화·홈페이지)</summary><div id="co"></div></details>
-    <details><summary>인쇄 파일은 이렇게 나갑니다</summary><p class="hint">성원애드피아 명함 양식에 맞춰 작업 크기 92 × 52 mm, 재단 크기 90 × 50 mm로 나갑니다. 왼쪽이 앞면, 오른쪽이 뒷면이고 안내선은 넣지 않습니다. 글자는 모두 윤곽선이고 색은 CMYK입니다. 접수하기 전에 파일을 한 번 열어 확인하세요.</p></details>
+    <details><summary>주소·전화·홈페이지 직접 고치기</summary><div id="co"></div></details>
+    <details><summary>인쇄 파일은 이렇게 나갑니다</summary><p class="hint">성원애드피아 명함 양식에 맞춰 작업 크기 92 × 52 mm, 재단 크기 90 × 50 mm로 나갑니다. 왼쪽이 앞면, 오른쪽이 뒷면이고 안내선은 넣지 않습니다. 세로 명함은 같은 크기에 눕혀서 나갑니다. 글자는 모두 윤곽선이고 색은 CMYK입니다. 접수하기 전에 파일을 한 번 열어 확인하세요.</p></details>
     <p class="hint">적은 내용은 이 브라우저에만 저장되고 밖으로 보내지 않습니다.</p>
   </aside>
 </main>
 <script src="vendor/pdf-lib.min.js"></script><script src="vendor/fontkit.umd.min.js"></script><script src="vendor/jszip.min.js"></script><script src="vendor/qrcode.js"></script>
-<script src="logo.js"></script><script src="engine.js"></script><script src="cards.js"></script><script src="app.js"></script>
+<script src="logo.js?v=2"></script><script src="engine.js"></script><script src="cards.js"></script><script src="app.js"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 @font-face{font-family:Paperlogy;font-weight:400;src:url(fonts/Paperlogy-4Regular.ttf);font-display:swap}
 @font-face{font-family:Paperlogy;font-weight:600;src:url(fonts/Paperlogy-6SemiBold.ttf);font-display:swap}
-:root{color-scheme:light;--pur:#4D157B;--or:#F18E00;--ink:#231B2B;--mut:#665E6E;--line:#DCD7E2;--stage:#ECE8F0}
+:root{color-scheme:light;--pur:#50237F;--or:#F68B1F;--ink:#231B2B;--mut:#665E6E;--line:#DCD7E2;--stage:#ECE8F0}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;color:var(--ink);background:#fff;font:16px/1.5 Paperlogy,"Malgun Gothic",system-ui,sans-serif;word-break:keep-all}
 header{background:var(--pur);color:#fff;padding:20px 28px;border-bottom:4px solid var(--or);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline}
@@ -11,18 +11,19 @@ button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:di
 #load{padding:70px 20px;text-align:center}
 main{display:grid;grid-template-columns:minmax(0,1fr) 400px}
 #stage{background:var(--stage);padding:20px 28px 40px;position:relative;min-height:calc(100vh - 80px)}
-#styles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+#styles{max-width:1040px;margin:0 auto}#styles h2{margin:0 0 8px;font-size:15px}#styles>div+div{margin-top:16px}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.th{height:0;padding-bottom:55.6%;position:relative;margin-bottom:8px}
 #styles button{background:#fff;border:2px solid transparent;border-radius:10px;padding:8px 8px 10px;text-align:left;font-size:14px;line-height:1.35;font-weight:600}
 #styles button:hover{border-color:var(--line)}#styles button[aria-pressed=true]{border-color:var(--pur)}
-#styles svg{display:block;width:100%;outline:1px solid var(--line);margin-bottom:8px;pointer-events:none}
+.th>svg{position:absolute;inset:0;margin:auto;max-width:100%;height:100%;outline:1px solid var(--line);pointer-events:none}
 #styles small{display:block;font-weight:400;font-size:13px;color:var(--mut)}
 .bar{display:flex;justify-content:space-between;align-items:center;max-width:720px;margin:20px auto 8px;font-size:14px;color:var(--mut)}
 .bar label{display:flex;gap:6px;align-items:center;min-height:36px;cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--pur)}
-#view{display:grid;gap:18px;max-width:720px;margin:0 auto}
+#view{display:grid;gap:18px;max-width:720px;margin:0 auto}#view.tall{grid-template-columns:1fr 1fr;gap:28px}
 #view figure{margin:0}#view figcaption{font-size:14px;color:var(--mut);margin-bottom:4px}
 #view svg{display:block;width:100%;height:auto;box-shadow:0 2px 14px rgb(50 20 80/.18)}
 .hot{fill:transparent;stroke:transparent;stroke-width:1.5;vector-effect:non-scaling-stroke;cursor:text}
-.hot:hover,.hot:focus{fill:rgb(241 142 0/.16);stroke:var(--or);outline:none}
+.hot:hover,.hot:focus{fill:rgb(246 139 31/.16);stroke:var(--or);outline:none}
 #pop{position:absolute;z-index:5;width:min(360px,calc(100% - 24px));background:#fff;border-radius:12px;box-shadow:0 10px 36px rgb(50 20 80/.35);padding:12px;display:grid;grid-template-columns:1fr auto;gap:6px}
 #pop label{grid-column:1/-1;font-size:14px;font-weight:600}#pop button{border:0;border-radius:8px;background:var(--pur);color:#fff;padding:0 16px}
 aside{padding:0 24px 40px;border-left:1px solid var(--line)}
@@ -38,4 +39,4 @@ input:not([type=checkbox]),textarea{width:100%;min-height:44px;padding:8px 12px;
 details{border-top:1px solid var(--line);padding:14px 0;margin-top:14px}details+details{margin-top:0}summary{font-weight:600;cursor:pointer}details[open] summary{margin-bottom:12px}
 .hint{font-size:14px;color:var(--mut)}.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(max-width:980px){main{display:block}#stage{min-height:0;padding:16px}aside{border:0;padding:0 16px 40px}#out{position:static}header{padding:18px 16px}h1{font-size:24px}}
-@media(max-width:620px){#styles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}#view.tall{gap:12px}}
