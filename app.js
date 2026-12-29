@@ -18,11 +18,11 @@
     $('choice').append(pl, seg('qr', 'QR 코드', [['없음', '없음'], ['홈페이지', '홈페이지'], ['연락처 저장', '연락처 저장']]), seg('telOn', '사무실 전화', [['넣기', '넣기'], ['빼기', '빼기']]), seg('tone', '새 디자인 바탕색', [['보라', '보라'], ['주황', '주황']]));
     $('co').append(...C.COF.map(([k, l]) => input('co.' + k, l)));
     $('opt').append(seg('opt.pack', '파일 묶는 방식', [['한 명씩', '한 명에 파일 하나'], ['5명씩', '한 판에 5명씩']]));
-    C.GROUPS.forEach(([t, L]) => $('styles').append(el('div', {}, el('h2', { textContent: t }), el('div', { className: 'grid' }, ...L.map(([v, n, s]) => { const b = el('button', { type: 'button', 'data-seg': 'style' }, el('div', { className: 'th' }), n, el('small', { textContent: s })); b.dataset.v = v; return b; })))));
+    C.GROUPS.forEach(([t, L]) => $('styles').append(el('div', {}, el('h2', { textContent: t }), el('div', { className: 'grid' }, ...L.map(([v, n, s]) => { const b = el('button', { type: 'button', 'data-seg': 'style' }, el('div', { className: 'th' }), n); b.title = s; b.dataset.v = v; return b; })))));
   }
   let raf = 0; const changed = () => { localStorage.setItem(KEY, JSON.stringify(st)); cancelAnimationFrame(raf); raf = requestAnimationFrame(render); };
   function render() {
-    const P = C.draw(st.d, st.co), g = $('guide').checked, B = g ? 1 : 0;
+    const P = C.draw(st.d, st.co), g = $('lines').checked, B = g ? 1 : 0;
     $('view').className = P[0].H > P[0].W ? 'tall' : ''; $('size').textContent = `${P[0].W} × ${P[0].H} mm`; document.querySelector('[data-seg=tone]').closest('.f').hidden = !'ghij'.includes(st.d.style);
     $('view').replaceChildren(...P.map(p => {
       const hot = p.hot.map(([f, x, y, w, h]) => `<rect class="hot" tabindex="0" role="button" aria-label="${LABEL[f]} 고치기" data-f="${f}" x="${x - .4}" y="${y - .2}" width="${w + .8}" height="${h + .3}"/>`).join('');
@@ -76,7 +76,8 @@
   });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePop(); else if ((e.key === 'Enter' || e.key === ' ') && e.target.classList?.contains('hot')) { e.preventDefault(); openPop(e.target); } });
   $('pop').addEventListener('submit', e => { e.preventDefault(); closePop(); });
-  $('guide').addEventListener('change', render);
+  $('lines').addEventListener('change', render);
+  $('check').addEventListener('change', () => { const L = [...$('check').querySelectorAll('input')], n = L.filter(i => !i.checked).length; $('checked').textContent = n === L.length ? '' : n ? `${n}개 남았습니다.` : '전부 통과했습니다. 이제 보내도 됩니다. 수고했어요, 짠주임!'; $('checked').className = n ? '' : 'ok'; });
   build();
   ENG.init().then(() => { $('load').hidden = true; $('app').hidden = false; render(); }).catch(e => { console.error(e); $('load').textContent = '서체를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.'; });
 })();

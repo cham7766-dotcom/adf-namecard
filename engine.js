@@ -87,8 +87,9 @@ window.ENG = (() => {
     const w = 90 + 2 * BL, h = 50 + 2 * BL, cols = Math.max(...sheet.map(r => r.length)), W = cols * w + (cols - 1) * GX, H = sheet.length * h + (sheet.length - 1) * GY; let s = '';
     sheet.forEach((row, r) => row.forEach((pg, c) => {
       const ox = BL + c * (w + GX), oy = BL + r * (h + GY), V = pg.H > pg.W; // 세로 명함은 눕힌다. 좌우로 넘겼을 때 위가 맞도록 앞면은 왼쪽, 뒷면은 오른쪽으로 돌린다
-      const XY = (x, y) => { const [a, b] = !V ? [x, y] : c ? [90 - y, x] : [y, 50 - x]; return n3((a + ox) * U) + ' ' + n3((H - b - oy) * U); };
+      const XY = (x, y) => { const [a, b] = !V ? [x, y] : pg.name === '뒷면' ? [90 - y, x] : [y, 50 - x]; return n3((a + ox) * U) + ' ' + n3((H - b - oy) * U); };
       s += `q\n${n3((ox - BL) * U)} ${n3((H - 50 - BL - oy) * U)} ${n3(w * U)} ${n3(h * U)} re W n\n`;
+      for (const m of [BL, 0]) s += `0 0 0 0 k\n${n3((ox - m) * U)} ${n3((H - 50 - m - oy) * U)} ${n3((90 + 2 * m) * U)} ${n3((50 + 2 * m) * U)} re f\n`; // 성원 규정: 배경이 없어도 작업·재단 크기 상자를 넣는다 (잉크 0, 선 없음)
       const draw = p => p.map(q => { if (q[0] === 'Z') return 'h'; const o = []; for (let n = 1; n < q.length; n += 2) o.push(XY(q[n], q[n + 1])); return o.join(' ') + ' ' + q[0].toLowerCase(); }).join('\n');
       for (const i of pg.it) {
         if (i.clip) { const [a, b] = [i.clip[0] <= 0 ? -5 : i.clip[0], i.clip[1] >= pg.W ? pg.W + 5 : i.clip[1]]; s += 'q\n' + draw([['M', a, -5], ['L', b, -5], ['L', b, pg.H + 5], ['L', a, pg.H + 5], ['Z']]) + '\nW n\n'; }
